@@ -1,0 +1,20 @@
+# User-obtained input and Godot's generated files stay local.
+/local_data/
+/.godot/
+*.import
+*.uid
+.DS_Store
+
+# This source-only example does not distribute asset/data archives or previews.
+*.csv
+*.json
+*.xlsx
+*.xls
+*.zip
+*.pdf
+*.ttf
+*.otf
+*.png
+*.jpg
+*.jpeg
+*.webp
