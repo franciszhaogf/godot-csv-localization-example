@@ -1,0 +1,310 @@
+<!doctype html>
+<!--
+MIT License
+Copyright (c) 2026 franciszhaogf
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+AI assisted the newly authored code and documentation. No catalog or font
+from the separate asset pack is included or relicensed by this file.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f7fc">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111827">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Free offline browser preview and named-placeholder parity check for keyed English–Simplified Chinese CSV. No upload or Godot installation required.">
+<title>CSV Localization Preview &amp; Placeholder Check</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f7fc;--panel:#fff;--text:#17243c;--muted:#506078;--line:#ccd5e4;--accent:#234fd2;--accent-soft:#edf2ff;--good:#19613b;--good-bg:#edf8f1;--warn:#76500b;--warn-bg:#fff6df;--bad:#a22032;--bad-bg:#fff0f2;--input:#fff;--focus:#ed9d00}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1120px;margin:auto;padding:38px max(18px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(1.7rem,4.8vw,2.65rem);letter-spacing:-.035em;line-height:1.15;max-width:860px}h2{font-size:1.1rem;line-height:1.4}.eyebrow{font-size:.76rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}.intro{max-width:820px;color:var(--muted)}.privacy{display:inline-block;background:var(--accent-soft);color:var(--text);border-radius:9px;padding:8px 12px;margin:6px 0 22px;font-size:.9rem}.layout{display:grid;grid-template-columns:minmax(270px,.85fr) minmax(0,1.45fr);gap:20px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}.panel+.panel{margin-top:18px}.step{font-size:.78rem;letter-spacing:.08em;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:7px}.small{font-size:.88rem;color:var(--muted)}.notice{border-left:3px solid var(--accent);padding-left:12px;margin:16px 0}.button-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.button-row>*{flex:1 1 auto}button,input,select,textarea{font:inherit;font-size:16px}button{min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);font-weight:650;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}button.primary,button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}button:active{filter:brightness(.9)}button:disabled{opacity:.5;cursor:not-allowed}input[type=file]{display:block;width:100%;max-width:100%;margin-top:10px;padding:8px 0;color:var(--muted)}input::file-selector-button{font:inherit;padding:8px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--text);cursor:pointer}label{display:block;font-weight:650;margin:16px 0 7px}select,textarea{display:block;width:100%;border:1px solid var(--line);border-radius:9px;background:var(--input);color:var(--text);padding:11px}select{min-height:46px;text-overflow:ellipsis}textarea{min-height:108px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;line-height:1.45}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:3px}a{color:var(--accent);text-underline-offset:3px;touch-action:manipulation}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;overflow-wrap:anywhere}.status{border:1px solid var(--line);border-radius:10px;padding:12px;margin:14px 0;overflow-wrap:anywhere}.status.good{color:var(--good);background:var(--good-bg)}.status.warn{color:var(--warn);background:var(--warn-bg)}.status.bad{color:var(--bad);background:var(--bad-bg)}#issueList{padding-left:20px;margin:8px 0 0;overflow-wrap:anywhere;font-size:.88rem}.result-box{border:1px solid var(--line);background:var(--bg);border-radius:11px;padding:17px;margin:12px 0 18px}.result-box.output{background:var(--accent-soft);border-color:var(--accent)}.result-caption{color:var(--muted);font-size:.77rem;font-weight:750;letter-spacing:.065em;text-transform:uppercase;margin-bottom:9px}.rendered{font-size:clamp(1.1rem,3vw,1.5rem);line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;min-height:36px}#keyNote{overflow-wrap:anywhere}#formatError{color:var(--bad);overflow-wrap:anywhere}#missingValues{color:var(--warn);overflow-wrap:anywhere}.scope{margin-top:22px;font-size:.88rem;color:var(--muted)}.scope ul{padding-left:20px;margin:8px 0}footer{border-top:1px solid var(--line);margin-top:28px;padding-top:18px;color:var(--muted);font-size:.84rem;overflow-wrap:anywhere}footer p{margin-bottom:8px}[hidden]{display:none!important}.skip{position:absolute;left:12px;top:-90px;background:var(--panel);padding:10px;z-index:2}.skip:focus{top:10px}
+@media(hover:hover) and (pointer:fine){button:not(:disabled):hover{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}a:hover{text-decoration-thickness:2px}}
+@media(max-width:720px){main{padding-top:25px}.layout{grid-template-columns:minmax(0,1fr)}.panel{padding:19px}.privacy{display:block}.rendered{font-size:1.18rem}.button-row>*{min-width:120px}}
+@media(prefers-color-scheme:dark){:root{--bg:#111827;--panel:#1b2537;--text:#eef2fb;--muted:#b7c3d8;--line:#46546d;--accent:#9db8ff;--accent-soft:#283956;--good:#a4e4bc;--good-bg:#19392c;--warn:#f5d38b;--warn-bg:#3a301b;--bad:#ffb3bd;--bad-bg:#402630;--input:#172133}button.primary,button[aria-pressed="true"]{background:#335dc9;border-color:#9db8ff;color:#fff}}
+</style>
+</head>
+<body>
+<a class="skip" href="#preview">Skip to preview</a>
+<main>
+<header>
+<div class="eyebrow">Free · open source · local files</div>
+<h1>CSV localization preview<br>&amp; placeholder check</h1>
+<p class="intro">Switch between English and Simplified Chinese, try named values, or inspect your own keyed CSV. Start here without installing Godot.</p>
+<p class="privacy">Runs in this page. No upload, APIs, analytics, external fonts or automatic network requests.</p>
+</header>
+<noscript><p class="status bad">Enable JavaScript locally to use the preview. No file is uploaded.</p></noscript>
+<div class="layout">
+<section class="panel" aria-labelledby="input-heading">
+<p class="step">1 · Choose data</p><h2 id="input-heading">Synthetic examples or your CSV</h2>
+<p class="small notice">The three starting examples are newly written test data. They are <strong>not</strong> the product's 24-entry free sample or its paid catalog.</p>
+<div class="button-row"><button id="restoreExamples" type="button">Restore examples</button><button id="downloadExamples" type="button">Download example CSV</button></div>
+<label for="csvFile">Open a local CSV (optional)</label>
+<input id="csvFile" type="file" accept=".csv,text/csv" aria-describedby="fileHelp">
+<p id="fileHelp" class="small">UTF-8, with or without BOM. Up to 2 MB (2,097,152 bytes) and 2,000 data records. Required headers: <code>keys,en,zh_CN</code>, exactly once each. Extra note columns are ignored.</p>
+<div id="loadStatus" class="status" role="status" aria-live="polite">Loading synthetic examples…</div>
+<ul id="issueList" hidden aria-label="CSV checks"></ul>
+<div class="scope">
+<strong>What this checks</strong>
+<ul><li>Required headers, row width, unique nonempty keys and nonempty translations.</li><li>Counts of literal <code>{identifier}</code> tokens match between languages. Identifiers use ASCII letters/underscores, then letters/digits/underscores.</li></ul>
+<p>It does <strong>not</strong> validate Godot import/export, translation quality, font coverage, or all formatting syntax. Escapes, ICU, plurals, positional tokens and printf rules are outside this check. CSV <code>?context</code> and <code>?plural</code> schemas are not supported by this helper.</p>
+</div>
+</section>
+<section id="preview" class="panel" aria-labelledby="preview-heading">
+<p class="step">2 · Inspect &amp; try values</p><h2 id="preview-heading">Preview the selected entry</h2>
+<p id="dataLabel" class="small">Synthetic examples</p>
+<div class="button-row" role="group" aria-label="Preview language"><button id="showEnglish" type="button" aria-pressed="true">English</button><button id="showChinese" type="button" aria-pressed="false">简体中文</button></div>
+<label for="keyPicker">Entry key</label><select id="keyPicker" aria-describedby="keyNote"></select>
+<p id="keyNote" class="small"></p>
+<div class="result-box"><div class="result-caption">Translated template</div><div id="templateText" class="rendered" aria-label="Translated template">—</div></div>
+<label for="namedValues">Named values as JSON</label>
+<textarea id="namedValues" spellcheck="false" autocapitalize="none" autocorrect="off" aria-describedby="valuesHelp formatError" rows="3">{"count": 3, "route": "A-7"}</textarea>
+<p id="valuesHelp" class="small">Names omit braces. Use strings, finite numbers, booleans or null. Dynamic text values are not translated for you.</p>
+<p id="formatError" role="alert" hidden></p>
+<p id="missingValues" class="small" hidden></p>
+<div class="result-box output"><div class="result-caption">Formatted preview · browser rendering</div><div id="formattedText" class="rendered" aria-label="Formatted preview">—</div></div>
+<p class="small">This is a browser helper, not a Godot engine run or a working game menu. Missing values stay visible as tokens. This page does not write your file or values to browser storage.</p>
+</section>
+</div>
+<footer>
+<p>This newly authored code and documentation were AI-assisted and are MIT-licensed (license included in this HTML). No independent human translation review is claimed. Your files retain their own licenses; the separate asset-pack catalog, fonts and license are unchanged.</p>
+<p>Optional related resource: <a href="https://franciszgf.itch.io/simplified-chinese-ui-godot4" target="_blank" rel="noopener noreferrer">Simplified Chinese UI Starter Kit for Godot 4</a> — US$5 for 96 total entries, including a separate 24-entry free sample. No purchase is required to use this tool.</p>
+</footer>
+</main>
+<script>
+"use strict";
+(() => {
+  const MAX_BYTES = 2 * 1024 * 1024;
+  const MAX_DATA_ROWS = 2000;
+  const EXAMPLES = [
+    { keys: "SYNTH_NOTE_OPEN", en: "Open practice note", zh_CN: "打开练习便签" },
+    { keys: "SYNTH_TOKEN_COUNT", en: "Packed {count} practice tokens", zh_CN: "已装入 {count} 枚练习标记" },
+    { keys: "SYNTH_ROUTE_READY", en: "Practice route {route} is ready", zh_CN: "练习路线 {route} 已就绪" }
+  ];
+  const byId = (id) => document.getElementById(id);
+  const ui = Object.fromEntries(["csvFile", "restoreExamples", "downloadExamples", "loadStatus", "issueList", "keyPicker", "namedValues", "templateText", "formattedText", "formatError", "missingValues", "dataLabel", "keyNote", "showEnglish", "showChinese"].map(id => [id, byId(id)]));
+  let data = null;
+  let locale = "en";
+  let generation = 0;
+
+  class CsvError extends Error {
+    constructor(message, details = []) { super(message); this.name = "CsvError"; this.details = details; }
+  }
+
+  // RFC-style quotes: comma, LF/CRLF and escaped double quotes in fields.
+  // A blank physical record is skipped; a record such as ',,' is validated.
+  function parseCSV(input) {
+    if (typeof input !== "string") throw new CsvError("CSV input must be text.");
+    if (new TextEncoder().encode(input).byteLength > MAX_BYTES) throw new CsvError("CSV exceeds the 2 MB (2,097,152 byte) limit.");
+    let text = input.charCodeAt(0) === 0xFEFF ? input.slice(1) : input;
+    if (text.includes("\0")) throw new CsvError("CSV contains a null character.");
+    const records = [];
+    let record = [], value = "", state = "start", touched = false;
+    function field() { record.push(value); value = ""; }
+    function finishRecord() {
+      field();
+      if (!(record.length === 1 && record[0].trim() === "")) {
+        records.push(record);
+        if (records.length > MAX_DATA_ROWS + 1) throw new CsvError("CSV exceeds 2,000 data records (plus one header).");
+      }
+      record = []; state = "start"; touched = false;
+    }
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (state === "quoted") {
+        if (c === '"') {
+          if (text[i + 1] === '"') { value += '"'; i++; }
+          else state = "after-quote";
+        } else value += c;
+        touched = true;
+        continue;
+      }
+      if (c === ",") { field(); state = "start"; touched = true; continue; }
+      if (c === "\r" || c === "\n") {
+        finishRecord();
+        if (c === "\r" && text[i + 1] === "\n") i++;
+        continue;
+      }
+      if (state === "after-quote") {
+        if (c === " " || c === "\t") continue;
+        throw new CsvError("Unexpected text after a closing quote in record " + (records.length + 1) + ".");
+      }
+      if (c === '"') {
+        if (state !== "start") throw new CsvError("Quote inside an unquoted field in record " + (records.length + 1) + ". Quote the whole field.");
+        state = "quoted"; touched = true; continue;
+      }
+      value += c; state = "unquoted"; touched = true;
+    }
+    if (state === "quoted") throw new CsvError("CSV ends inside a quoted field.");
+    if (touched || record.length || value.length || state === "after-quote") finishRecord();
+    return records;
+  }
+
+  function tokenCounts(text) {
+    const counts = new Map();
+    for (const match of text.matchAll(/\{([A-Za-z_][A-Za-z0-9_]*)\}/g)) counts.set(match[1], (counts.get(match[1]) || 0) + 1);
+    return counts;
+  }
+  function parityIssue(en, zh) {
+    const left = tokenCounts(en), right = tokenCounts(zh);
+    const names = new Set([...left.keys(), ...right.keys()]);
+    return [...names].filter(name => (left.get(name) || 0) !== (right.get(name) || 0)).map(name => "{" + name + "}: en=" + (left.get(name) || 0) + ", zh_CN=" + (right.get(name) || 0));
+  }
+
+  function analyzeCSV(text) {
+    const records = parseCSV(text);
+    if (records.length < 2) throw new CsvError("CSV needs a header and at least one data record.");
+    const header = records[0].map(value => value.trim());
+    const required = ["keys", "en", "zh_CN"];
+    const indices = {};
+    for (const name of required) {
+      const matches = header.reduce((n, h) => n + (h === name ? 1 : 0), 0);
+      if (matches !== 1) throw new CsvError("Required header " + name + " must appear exactly once (found " + matches + "). Header names are case-sensitive.");
+      indices[name] = header.indexOf(name);
+    }
+    if (header.includes("?context") || header.includes("?plural")) throw new CsvError("This helper supports simple keyed en/zh_CN CSV only. ?context and ?plural are outside its checks; this does not mean the file is invalid in Godot.");
+    const rows = [], structural = [], parity = [], seen = new Set();
+    for (let n = 1; n < records.length; n++) {
+      const values = records[n], recordNo = n + 1;
+      if (values.length !== header.length) { structural.push("Record " + recordNo + ": expected " + header.length + " fields, found " + values.length + "."); continue; }
+      const row = { keys: values[indices.keys], en: values[indices.en], zh_CN: values[indices.zh_CN] };
+      if (!row.keys.trim()) structural.push("Record " + recordNo + ": key is empty.");
+      else if (seen.has(row.keys)) structural.push("Record " + recordNo + ": duplicate key " + row.keys + ".");
+      seen.add(row.keys);
+      if (!row.en.trim()) structural.push("Record " + recordNo + ": English translation is empty.");
+      if (!row.zh_CN.trim()) structural.push("Record " + recordNo + ": Chinese translation is empty.");
+      const mismatch = parityIssue(row.en, row.zh_CN);
+      if (mismatch.length) parity.push({ key: row.keys, record: recordNo, differences: mismatch });
+      rows.push(row);
+    }
+    if (structural.length) throw new CsvError("CSV structure check found " + structural.length + " issue(s). Previous preview cleared.", structural);
+    return { rows, header, parity };
+  }
+
+  function status(message, tone = "") {
+    ui.loadStatus.textContent = message;
+    ui.loadStatus.className = "status" + (tone ? " " + tone : "");
+  }
+  function showIssues(lines) {
+    ui.issueList.replaceChildren();
+    const visible = lines.slice(0, 40);
+    for (const text of visible) { const li = document.createElement("li"); li.textContent = text; ui.issueList.appendChild(li); }
+    if (lines.length > visible.length) { const li = document.createElement("li"); li.textContent = (lines.length - visible.length) + " more issues; showing the first 40."; ui.issueList.appendChild(li); }
+    ui.issueList.hidden = lines.length === 0;
+  }
+  function setEnabled(enabled) {
+    for (const node of [ui.keyPicker, ui.namedValues, ui.showEnglish, ui.showChinese]) node.disabled = !enabled;
+  }
+  function clearPreview() {
+    data = null; setEnabled(false); ui.keyPicker.replaceChildren();
+    ui.templateText.textContent = "—"; ui.formattedText.textContent = "—";
+    ui.keyNote.textContent = "Load a valid CSV or restore the synthetic examples.";
+    ui.formatError.textContent = ""; ui.formatError.hidden = true;
+    ui.missingValues.textContent = ""; ui.missingValues.hidden = true;
+    showIssues([]);
+  }
+  function applyData(result, label, selected = 0) {
+    data = result; ui.keyPicker.replaceChildren();
+    result.rows.forEach((row, index) => { const option = document.createElement("option"); option.value = String(index); option.textContent = row.keys; ui.keyPicker.appendChild(option); });
+    ui.keyPicker.selectedIndex = Math.min(selected, result.rows.length - 1);
+    ui.dataLabel.textContent = label + " · " + result.rows.length + " data record(s)";
+    setEnabled(true);
+    if (result.parity.length) {
+      status("CSV loaded: structure passed. " + result.parity.length + " record(s) have a named-placeholder mismatch; preview is still available.", "warn");
+      showIssues(result.parity.map(issue => "Record " + issue.record + " (" + issue.key + "): " + issue.differences.join("; ")));
+    } else { status("Structure passed. Named-placeholder counts match across both languages for all " + result.rows.length + " record(s).", "good"); showIssues([]); }
+    render();
+  }
+  function render() {
+    ui.showEnglish.setAttribute("aria-pressed", String(locale === "en"));
+    ui.showChinese.setAttribute("aria-pressed", String(locale === "zh_CN"));
+    if (!data) return;
+    const row = data.rows[ui.keyPicker.selectedIndex];
+    if (!row) return;
+    const text = row[locale];
+    ui.templateText.textContent = text;
+    ui.keyNote.textContent = "Locale: " + locale + " · Key: " + row.keys;
+    ui.templateText.lang = ui.formattedText.lang = locale === "zh_CN" ? "zh-CN" : "en";
+    ui.formatError.textContent = ""; ui.formatError.hidden = true;
+    ui.missingValues.textContent = ""; ui.missingValues.hidden = true;
+    let values;
+    try {
+      values = JSON.parse(ui.namedValues.value);
+      if (values === null || Array.isArray(values) || typeof values !== "object") throw new Error("Use a JSON object, for example {\"count\": 3}.");
+      for (const [key, value] of Object.entries(values)) {
+        if ((value !== null && !["string", "number", "boolean"].includes(typeof value)) || (typeof value === "number" && !Number.isFinite(value))) throw new Error("Value " + key + " must be a string, finite number, boolean or null.");
+      }
+    } catch (error) {
+      ui.formattedText.textContent = "—";
+      ui.formatError.textContent = "Named values: " + error.message;
+      ui.formatError.hidden = false;
+      return;
+    }
+    const missing = new Set();
+    ui.formattedText.textContent = text.replace(/\{([A-Za-z_][A-Za-z0-9_]*)\}/g, (token, name) => {
+      if (!Object.prototype.hasOwnProperty.call(values, name)) { missing.add(name); return token; }
+      return String(values[name]);
+    });
+    if (missing.size) { ui.missingValues.textContent = "Unprovided values (left unchanged): " + [...missing].map(n => "{" + n + "}").join(", "); ui.missingValues.hidden = false; }
+  }
+  function examplesCSV() {
+    const escape = (value) => '"' + value.replace(/"/g, '""') + '"';
+    return ["keys,en,zh_CN", ...EXAMPLES.map(row => [row.keys, row.en, row.zh_CN].map(escape).join(","))].join("\r\n") + "\r\n";
+  }
+  function restore() {
+    generation++; ui.csvFile.value = ""; ui.namedValues.value = '{"count": 3, "route": "A-7"}';
+    applyData(analyzeCSV(examplesCSV()), "Synthetic examples — not the product sample", 1);
+  }
+  ui.csvFile.addEventListener("change", async () => {
+    const file = ui.csvFile.files && ui.csvFile.files[0];
+    if (!file) return;
+    const ticket = ++generation;
+    clearPreview(); ui.dataLabel.textContent = "Local file · " + file.name;
+    status("Reading local CSV…");
+    try {
+      if (file.size > MAX_BYTES) throw new CsvError("File exceeds the 2 MB (2,097,152 byte) limit. Choose a smaller UTF-8 CSV.");
+      const bytes = await file.arrayBuffer();
+      if (ticket !== generation) return;
+      let text;
+      try { text = new TextDecoder("utf-8", { fatal: true }).decode(bytes); }
+      catch { throw new CsvError("File is not valid UTF-8. Save it as UTF-8 CSV and try again."); }
+      applyData(analyzeCSV(text), "Local file · " + file.name);
+    } catch (error) {
+      if (ticket !== generation) return;
+      clearPreview(); ui.dataLabel.textContent = "Local file not loaded · " + file.name;
+      status(error.message || "Unable to read this file. Choose another CSV or restore the examples.", "bad");
+      showIssues(error.details || []);
+    } finally { if (ticket === generation) ui.csvFile.value = ""; }
+  });
+  ui.restoreExamples.addEventListener("click", restore);
+  ui.downloadExamples.addEventListener("click", () => {
+    const url = URL.createObjectURL(new Blob([examplesCSV()], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a"); link.href = url; link.download = "synthetic-localization-examples.csv";
+    document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  ui.showEnglish.addEventListener("click", () => { locale = "en"; render(); });
+  ui.showChinese.addEventListener("click", () => { locale = "zh_CN"; render(); });
+  ui.keyPicker.addEventListener("change", render);
+  ui.namedValues.addEventListener("input", render);
+  // Pure helpers are exposed for source users and bounded offline test harnesses.
+  window.CsvPreview = Object.freeze({ parseCSV, analyzeCSV, tokenCounts, parityIssue, maxBytes: MAX_BYTES, maxDataRows: MAX_DATA_ROWS });
+  restore();
+})();
+</script>
+</body>
+</html>

@@ -1,5 +1,13 @@
 # Godot CSV localization example
 
+## Try the browser preview first
+
+[Download the standalone browser preview](https://github.com/franciszhaogf/godot-csv-localization-example/releases/download/browser-preview-v1/browser-preview.html), then open the downloaded HTML file in a browser. No Godot installation or sample download is needed for this first trial.
+
+The preview starts with three newly written demonstration entries. Switch English / Simplified Chinese, change named values, or optionally open your own licensed UTF-8 CSV to inspect its structure and named placeholders. Files stay in your browser; the tool has no network calls, uploads, tracking, or external dependencies.
+
+These demonstration entries are separate from the asset kit's 24-entry free sample and 96-entry paid catalog. This browser tool is not a Godot runtime and does not verify translation quality, font coverage in exported games, or project integration. For the actual Godot example and separately licensed sample, continue below.
+
 A small source-only Godot project that reads your locally supplied CSV,
 registers English and Simplified Chinese translations, switches locale, and
 formats named values. The key selector and displayed strings come from the
