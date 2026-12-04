@@ -1,20 +1,28 @@
 # Godot CSV localization example
 
-## Try the browser preview first
+For developers adding English–Simplified Chinese UI to a small single-player PC game. This free repository provides a CSV viewer and integration example; the separately licensed kit provides an optional editable starting catalog.
 
-[Download the standalone browser preview](https://github.com/franciszhaogf/godot-csv-localization-example/releases/download/browser-preview-v1/browser-preview.html), then open the downloaded HTML file in a browser. No Godot installation or sample download is needed for this first trial.
+## Try first, then choose the catalog
 
-The preview starts with three newly written demonstration entries. Switch English / Simplified Chinese, change named values, or optionally open your own licensed UTF-8 CSV to inspect its structure and named placeholders. Files stay in your browser; the tool has no network calls, uploads, tracking, or external dependencies.
+[Download the offline browser preview](https://github.com/franciszhaogf/godot-csv-localization-example/releases/download/browser-preview-v1/browser-preview.html) and open the HTML file. Switch languages and named values with **three synthetic examples**, without installing Godot. These are not the kit’s 24 free entries or its 96-entry catalog.
 
-These demonstration entries are separate from the asset kit's 24-entry free sample and 96-entry paid catalog. This browser tool is not a Godot runtime and does not verify translation quality, font coverage in exported games, or project integration. For the actual Godot example and separately licensed sample, continue below.
+For the actual wording, context notes and Godot demo, [download the 24-entry free sample](https://franciszgf.itch.io/simplified-chinese-ui-godot4#demo) before buying.
 
-A small source-only Godot project that reads your locally supplied CSV,
-registers English and Simplified Chinese translations, switches locale, and
-formats named values. The key selector and displayed strings come from the
-input file; no product catalog is embedded in this source.
+| What you get | Free sample | Full pack — US$5 |
+| --- | --- | --- |
+| English–Simplified Chinese entries | 24 | 96 total: the same 24 plus 72 more |
+| Coverage across six UI areas | 4 entries per area | 16 entries per area |
+| Editable catalogs | CSV and JSON | CSV and JSON, plus the 96-entry XLSX workbook |
+| Godot demo, guide and catalog checker | Included | Included |
+| Commercial games and client projects | Allowed under the asset license | Allowed under the same asset license |
 
-This source-only viewer is an original integration example. You supply
-translation data under its own license; no catalog or font is bundled.
+The **72 additional entries** expand menus/pause, audio/video, input/accessibility, save/load, confirmations/errors, and gameplay/results by 12 entries each. They include music-volume and key-binding labels, save-overwrite confirmations, storage-space errors, checkpoint notifications and elapsed-time results. These are text entries, not implementations of those features.
+
+**[Get the 96-entry full pack for US$5 on itch.io](https://franciszgf.itch.io/simplified-chinese-ui-godot4)** if that extra coverage and editable workbook fit your project. The free sample is included in the 96, not added on top.
+
+Both editions are AI-assisted; no independent human translator or native-speaker review is claimed. The kit demo was checked in Godot 4.6 on macOS; other versions/platforms and your integration are unverified. It demonstrates text switching and formatting, not saving, audio control or gameplay. Custom translation and complete game localization are outside its scope.
+
+The repository’s MIT license covers its new code and documentation, not the separately licensed catalogs or fonts. The Godot source project starts without those assets; supply the free sample or your own licensed CSV as described below. No purchase is needed to use either repository viewer.
 
 ## Requirements and current verification
 
