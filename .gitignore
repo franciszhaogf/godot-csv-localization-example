@@ -7,6 +7,8 @@
 
 # This source-only example does not distribute asset/data archives or previews.
 *.csv
+# Only these three original MIT examples are distributed; all other CSV stays local.
+!/samples/synthetic.csv
 *.json
 *.xlsx
 *.xls

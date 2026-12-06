@@ -2,6 +2,7 @@ extends Control
 
 const CsvTranslations = preload("res://csv_translations.gd")
 const CSV_PATH := "res://local_data/ui.csv"
+const SYNTHETIC_CSV_PATH := "res://samples/synthetic.csv"
 
 var registered_translations: Array[Translation] = []
 var catalog_keys := PackedStringArray()
@@ -13,6 +14,7 @@ var template_label: Label
 var formatted_label: Label
 var values_error: Label
 var locale_buttons: Array[Button] = []
+var using_synthetic := false
 
 
 func _ready() -> void:
@@ -37,7 +39,7 @@ func _ready() -> void:
     margin.add_child(page)
 
     _add_label(page, "CSV localization example")
-    _add_label(page, "Local input only. No translation catalog or font is bundled.")
+    _add_label(page, "Includes 3 original MIT synthetic examples, not the product's 24-entry sample or 96-entry catalog. No font is bundled.")
     status_label = _add_label(page, "")
     var buttons := HBoxContainer.new()
     page.add_child(buttons)
@@ -52,13 +54,13 @@ func _ready() -> void:
     reload_button.pressed.connect(_reload_csv)
     buttons.add_child(reload_button)
 
-    _add_label(page, "Choose a key from your CSV")
+    _add_label(page, "Choose a key from the loaded CSV")
     key_picker = OptionButton.new()
     key_picker.item_selected.connect(_on_key_selected)
     page.add_child(key_picker)
     _add_label(page, "Named values as a JSON object (names omit braces)")
     values_field = LineEdit.new()
-    values_field.text = '{"slot": "2"}'
+    values_field.text = '{"count": "7", "route": "A"}'
     values_field.text_changed.connect(_on_values_changed)
     page.add_child(values_field)
     values_error = _add_label(page, "")
@@ -88,7 +90,11 @@ func _reload_csv() -> void:
     template_label.text = ""
     formatted_label.text = ""
     values_error.text = ""
-    var loaded := CsvTranslations.load_csv(CSV_PATH)
+    # Only a missing optional local file selects the bundled synthetic data.
+    # Invalid caller-supplied data must remain an error instead of being hidden.
+    using_synthetic = not FileAccess.file_exists(CSV_PATH)
+    var selected_path := SYNTHETIC_CSV_PATH if using_synthetic else CSV_PATH
+    var loaded := CsvTranslations.load_csv(selected_path)
     var available: bool = loaded["ok"]
     key_picker.disabled = not available
     values_field.editable = available
@@ -111,7 +117,8 @@ func _reload_csv() -> void:
 func _set_locale(code: String) -> void:
     locale_code = code
     TranslationServer.set_locale(code)
-    status_label.text = "Loaded %d keys locally; locale: %s" % [catalog_keys.size(), code]
+    var source := "3 synthetic examples (not the product sample or full catalog)" if using_synthetic else "Your local CSV"
+    status_label.text = "%s; loaded %d keys; locale: %s" % [source, catalog_keys.size(), code]
     _refresh_text()
 
 

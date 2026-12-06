@@ -22,14 +22,19 @@ The **72 additional entries** expand menus/pause, audio/video, input/accessibili
 
 Both editions are AI-assisted; no independent human translator or native-speaker review is claimed. The kit demo was checked in Godot 4.6 on macOS; other versions/platforms and your integration are unverified. It demonstrates text switching and formatting, not saving, audio control or gameplay. Custom translation and complete game localization are outside its scope.
 
-The repository’s MIT license covers its new code and documentation, not the separately licensed catalogs or fonts. The Godot source project starts without those assets; supply the free sample or your own licensed CSV as described below. No purchase is needed to use either repository viewer.
+The repository’s MIT license covers its new code, documentation and three original synthetic examples, not the separately licensed catalogs or fonts. The Godot source project starts with the same three synthetic examples as the browser preview, so you can clone it and run without obtaining another file. They are not the kit’s 24-entry sample or 96-entry catalog. You can optionally supply the free sample or your own licensed CSV as described below. No purchase is needed to use either repository viewer.
 
 ## Requirements and current verification
 
 - Target: Godot 4.6, using GDScript and the compatibility renderer.
-- A licensed UTF-8 CSV with the required `keys`, `en`, and `zh_CN` columns.
+- Three original synthetic rows are included for the first run. To use your own data, supply a licensed UTF-8 CSV with the required `keys`, `en`, and `zh_CN` columns.
 - An installed system font with Simplified Chinese glyphs. The example requests
   common system font families; no font is embedded or installed for you.
+
+If Chinese text appears as boxes, use the
+[Chinese font and export checklist](docs/chinese-font-export-checklist.md)
+to investigate font coverage and packaging. The checklist does not establish
+that this example has been tested on exported builds or other platforms.
 
 On 2026-11-29, this new project passed a clean headless import and 102 behavior
 checks using Godot `4.6.stable.official.89cea1439` on macOS. These included
@@ -42,7 +47,15 @@ from the separate product.
 Headless checks do not establish visible Chinese glyph rendering, window
 layout, exported builds, other Godot versions, or other operating systems.
 
-## Supply the existing free sample locally
+## Run first, then optionally supply your own CSV
+
+Clone this repository, open `project.godot` in Godot 4.6, and run the project.
+With no `local_data/ui.csv` present, it loads `samples/synthetic.csv`: three
+original MIT examples, not the product’s free or paid catalog. The window
+identifies this source. Its initial named values cover both `{count}` and
+`{route}`, so you can compare their formatted results in both languages.
+
+To try the actual free product sample instead:
 
 1. Visit the [existing kit page and its 24-entry free sample](https://franciszgf.itch.io/simplified-chinese-ui-godot4).
    Download the free sample ZIP and extract it outside this project. A purchase
@@ -60,12 +73,19 @@ layout, exported builds, other Godot versions, or other operating systems.
    `local_data/` directory is ignored by Git. Its `.gdignore` also prevents
    Godot from automatically importing that directory; this example reads the
    raw file directly.
-3. Open `project.godot` in Godot 4.6, allow the editor to scan the source, and
-   run the project. Alternatively, with your existing engine on `PATH`:
+3. Use **Reload CSV** in the running viewer, or open `project.godot` in Godot
+   4.6, allow the editor to scan the source, and run the project. Alternatively,
+   with your existing engine on `PATH`:
 
    ```sh
    godot --path . --editor
    ```
+
+An existing `local_data/ui.csv` always takes priority. If it is invalid or
+cannot be read, the viewer clears the previous results, disables translation
+controls and reports the error; it does not silently replace your data with
+synthetic examples. Remove that optional file and use **Reload CSV** to return
+to the three synthetic rows. Exported-build packaging remains unverified.
 
 No network request or download is performed by this project. Do not commit
 the sample, its other catalogs, workbook, archives, fonts, guides, or previews.
@@ -73,15 +93,19 @@ The source project intentionally starts without those assets.
 
 ## Use the viewer
 
-1. With no CSV present, the window explains the missing input. Translation
-   controls remain disabled; it does not manufacture sample data.
+1. A clean clone loads the three bundled synthetic rows and labels them
+   clearly. The optional `local_data/ui.csv`, when present, takes priority.
+   An invalid local file produces a visible error and disables translation
+   controls; it does not fall back to synthetic examples.
 2. With valid data, the status reports the number of loaded keys. Choose any
    key in the selector. The **Translated template** field shows the file's
    actual text for the current locale.
 3. Select **English** or **简体中文**. The viewer calls
    `TranslationServer.set_locale()` and refreshes the selected key using
    `tr(key)`. Keep braces and token names unchanged in your data.
-4. For a template containing `{slot}`, leave the JSON values as `{"slot": "2"}`.
+4. The initial JSON values are `{"count": "7", "route": "A"}` for the synthetic
+   examples. For a caller-supplied template containing `{slot}`, change them
+   to `{"slot": "2"}`.
    The **Formatted result** applies `translated.format(values)` after the
    lookup. Choose a matching key from your file and compare both languages;
    the supplied number should remain the same.
@@ -123,16 +147,27 @@ Godot's CSV import resources so that user-obtained data stays outside the
 source payload. To adapt the example, change `CSV_PATH` and the supported
 locale columns together; it currently supports only `en` and `zh_CN`.
 
-The application reads `res://local_data/ui.csv` in the editor project. Export
+The application reads `res://local_data/ui.csv` in the editor project when
+that file exists, or `res://samples/synthetic.csv` otherwise. Export
 packaging is outside this example: an ignored input directory is not an
 asset-delivery solution for a shipped game. In a real game, select an
 appropriate licensed-data path and packaging method, then test the export.
 
 ## Runtime checks and remaining visual review
 
+On 2026-12-07 (Asia/Shanghai), the bundled-example startup change passed a fresh
+Godot 4.6 headless import and 25 behavior checks: clean first run, both locales
+and named values, local-file priority, invalid-input clearing without fallback,
+recovery after removing the optional input, repeated reloads, and an accurate
+error when the bundled file is missing. These checks do not verify visible
+glyphs, layout or exported builds.
+
 The completed headless check exercised the following on this new project:
 
-- Missing input shows setup instructions and disabled translation controls.
+- Missing local input showed setup instructions and disabled translation
+  controls in the original 2026-11-29 check. The later bundled-synthetic
+  first-run behavior is a separate change; that historical check does not
+  validate it.
 - The genuine sample loads its 24 keys, and selecting keys displays its actual
   English and Chinese text.
 - Repeated locale switches refresh the selected template and formatted value.
@@ -168,6 +203,6 @@ to the documented headless run; visual review remains pending. No customer
 usage, traffic, or commercial outcome is claimed.
 
 The same kit page also offers a US$5 full pack with 96 total entries, including
-the 24 free entries. It is an optional related resource; this example only
-needs the free sample or another appropriately licensed CSV with the required
-columns.
+the 24 free entries. It is an optional related resource; this example works
+with its three original synthetic rows, or with an optional appropriately
+licensed CSV with the required columns.

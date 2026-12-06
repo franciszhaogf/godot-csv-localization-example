@@ -3,7 +3,7 @@ extends RefCounted
 
 static func load_csv(path: String) -> Dictionary:
     if not FileAccess.file_exists(path):
-        return _failure("Missing local_data/ui.csv. Follow README.md to supply your licensed CSV.")
+        return _failure("Missing CSV: %s. See README.md for the bundled examples and optional local data." % path)
     var file := FileAccess.open(path, FileAccess.READ)
     if file == null:
         return _failure("Could not open CSV: " + error_string(FileAccess.get_open_error()))

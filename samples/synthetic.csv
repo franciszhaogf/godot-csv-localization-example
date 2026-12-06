@@ -1,0 +1,4 @@
+keys,en,zh_CN
+SYNTH_NOTE_OPEN,Open practice note,打开练习便签
+SYNTH_TOKEN_COUNT,Packed {count} practice tokens,已装入 {count} 枚练习标记
+SYNTH_ROUTE_READY,Practice route {route} is ready,练习路线 {route} 已就绪
