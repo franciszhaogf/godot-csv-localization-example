@@ -60,19 +60,20 @@ To try the actual free product sample instead:
 1. Visit the [existing kit page and its 24-entry free sample](https://franciszgf.itch.io/simplified-chinese-ui-godot4).
    Download the free sample ZIP and extract it outside this project. A purchase
    of the full pack is not required for this example.
-2. Read the sample's own license. Copy only its `demo/data/ui.csv` into this
-   project's local input directory:
+2. Read the sample license. If `local_data/ui.csv` exists, move it to a safe
+   location outside the project first. Copy only `demo/data/ui.csv` from
+   the extracted ZIP. If prompted to overwrite a file, answer `n` and stop.
 
    ```sh
    mkdir -p local_data
    touch local_data/.gdignore
-   cp "/path/to/extracted-sample/demo/data/ui.csv" local_data/ui.csv
+   cp -i "/path/to/extracted-sample/demo/data/ui.csv" local_data/ui.csv
    ```
 
-   Replace the source path with your actual extraction path. The entire
-   `local_data/` directory is ignored by Git. Its `.gdignore` also prevents
-   Godot from automatically importing that directory; this example reads the
-   raw file directly.
+   Use your actual extraction path. Git ignores `local_data/`, and `.gdignore`
+   keeps Godot from importing it. The viewer reads the raw CSV directly.
+   If you switch to the full pack, use its `demo/data/ui.csv` on its own.
+   Appending the sample would repeat 24 keys and the viewer would reject the file.
 3. Use **Reload CSV** in the running viewer, or open `project.godot` in Godot
    4.6, allow the editor to scan the source, and run the project. Alternatively,
    with your existing engine on `PATH`:
@@ -84,8 +85,9 @@ To try the actual free product sample instead:
 An existing `local_data/ui.csv` always takes priority. If it is invalid or
 cannot be read, the viewer clears the previous results, disables translation
 controls and reports the error; it does not silently replace your data with
-synthetic examples. Remove that optional file and use **Reload CSV** to return
-to the three synthetic rows. Exported-build packaging remains unverified.
+synthetic examples. To return to the three synthetic rows, move the optional
+file outside the project and use **Reload CSV**. Exported-build packaging
+remains unverified.
 
 No network request or download is performed by this project. Do not commit
 the sample, its other catalogs, workbook, archives, fonts, guides, or previews.
