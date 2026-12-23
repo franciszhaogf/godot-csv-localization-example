@@ -134,10 +134,15 @@ The existing sample's verified header is:
 keys,en,zh_CN,_context,_note
 ```
 
-The loader requires each of `keys`, `en`, and `zh_CN` exactly once. Additional
-columns, including underscore-prefixed comments, are ignored. Those comments
-are not Godot translation contexts. Keys must be unique and nonempty; both
-translations must be nonempty. Each nonblank record must have the same column
+The loader requires each of `keys`, `en`, and `zh_CN` exactly once.
+Both viewers reject `?context` and `?plural` headers because they cannot
+display context-specific translations or plural forms. In Godot 4.6 or later,
+use the built-in CSV importer and the appropriate `tr()` or `tr_n()` lookup
+for those files. The loader ignores other extra columns, including the
+kit's `_context` and `_note` comments.
+
+Keys must be unique and nonempty. Both translations must be nonempty.
+Each nonblank record must have the same column
 count as the header. Use UTF-8; saving without a byte-order mark is recommended.
 The loader does not independently validate the encoding. Quoted CSV
 fields are read with `FileAccess.get_csv_line()`.

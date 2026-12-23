@@ -12,6 +12,9 @@ static func load_csv(path: String) -> Dictionary:
     for column in ["keys", "en", "zh_CN"]:
         if header.count(column) != 1:
             return _failure("CSV must contain exactly one keys, en, and zh_CN column.")
+    for name in header:
+        if name.strip_edges() in ["?context", "?plural"]:
+            return _failure("This viewer cannot preview ?context or ?plural columns. Use Godot's CSV importer for these files.")
     var key_column := header.find("keys")
     var en_column := header.find("en")
     var zh_column := header.find("zh_CN")
