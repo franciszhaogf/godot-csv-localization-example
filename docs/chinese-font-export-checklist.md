@@ -59,13 +59,20 @@ are nonempty. `_context` and `_note` are explanatory metadata, not Godot
 translation contexts; underscore-prefixed columns are ignored by its standard
 CSV importer too.
 
-The local `local_data/` setup is for this source example, not a shipping contract.
-In a separate deployment project, choose a licensed-data location, update the
-loader path and inspect the export preset's selected resources, exclusions and
-non-resource inclusion filter. Godot documents explicit inclusion of raw CSV
-in [export resource options](https://docs.godotengine.org/en/4.6/tutorials/export/exporting_projects.html#resource-options).
-Use narrow paths rather than exporting unrelated files. Keep this repository's
-asset exclusions intact.
+**If the export finishes but the CSV is missing**, check for `.gdignore` in
+the file's folder or a parent folder. In a Godot 4.6 stable `--export-pack` ZIP
+test using only synthetic rows, the include filter named both
+`samples/synthetic.csv` and `local_data/ui.csv`. Both folders had `.gdignore`,
+and neither file reached the ZIP. A control CSV appeared in the ZIP until
+we added `.gdignore` to its folder. This checked archive contents only.
+
+Keep the example's ignore files in place. In a separate deployment project,
+put a synthetic CSV outside ignored folders. To reproduce the control, select
+[`Keep File (exported as is)`](https://docs.godotengine.org/en/4.6/tutorials/assets_pipeline/import_process.html#changing-import-resource-type)
+in the Import dock and click **Reimport**. Name just that file in the
+[non-resource include filter](https://docs.godotengine.org/en/4.6/tutorials/export/exporting_projects.html#resource-options).
+Match the loader path to the new location and check the ZIP for that exact
+path, including letter case, before using any licensed data.
 
 ## 4. Test the actual result
 
