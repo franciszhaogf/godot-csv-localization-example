@@ -144,8 +144,14 @@ kit's `_context` and `_note` comments.
 Keys must be unique and nonempty. Both translations must be nonempty.
 Each nonblank record must have the same column
 count as the header. Use UTF-8; saving without a byte-order mark is recommended.
-The loader does not independently validate the encoding. Quoted CSV
-fields are read with `FileAccess.get_csv_line()`.
+The loader does not independently validate the encoding.
+
+For a multiline tooltip, put a real line break inside a double-quoted CSV
+field. Double any quote inside the field. In Godot 4.6 with the default
+`unescape_translations` setting, the CSV importer converted the two
+characters `\n` to a line break in our test. This example’s
+`FileAccess.get_csv_line()` loader and offline preview parser kept them
+as written.
 
 `csv_translations.gd` creates two `Translation` resources in memory from the
 input. `main.gd` registers them with `TranslationServer.add_translation()` and
