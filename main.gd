@@ -27,6 +27,8 @@ func _ready() -> void:
     theme.default_font_size = 20
 
     var scroll := ScrollContainer.new()
+    # Preview text is already translated by tr(). Never look up the result or viewer UI as CSV keys.
+    scroll.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
     scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     add_child(scroll)
     var margin := MarginContainer.new()
