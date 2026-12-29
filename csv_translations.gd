@@ -1,5 +1,18 @@
 extends RefCounted
 
+# Match the offline preview's JavaScript trim() check, including full-width spaces.
+const BLANK_CHARS := (
+    "\t\n\u000b\u000c\r \u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005"
+    + "\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000\ufeff"
+)
+
+
+static func _is_blank(text: String) -> bool:
+    for character in text:
+        if not BLANK_CHARS.contains(character):
+            return false
+    return true
+
 
 static func load_csv(path: String) -> Dictionary:
     if not FileAccess.file_exists(path):
@@ -38,8 +51,10 @@ static func load_csv(path: String) -> Dictionary:
             return _failure("CSV record %d needs a nonempty key without outer whitespace." % record)
         if seen.has(key):
             return _failure("CSV record %d repeats a key." % record)
-        if row[en_column].is_empty() or row[zh_column].is_empty():
-            return _failure("CSV record %d needs both translations." % record)
+        if _is_blank(row[en_column]):
+            return _failure("CSV record %d needs a nonblank English translation (en)." % record)
+        if _is_blank(row[zh_column]):
+            return _failure("CSV record %d needs a nonblank Chinese translation (zh_CN)." % record)
         seen[key] = true
         keys.append(key)
         english.add_message(key, row[en_column])
