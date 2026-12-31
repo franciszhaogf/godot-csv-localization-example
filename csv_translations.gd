@@ -47,7 +47,7 @@ static func load_csv(path: String) -> Dictionary:
         if row.size() != header.size():
             return _failure("CSV record %d has a different column count from the header." % record)
         var key := row[key_column]
-        if key.strip_edges().is_empty() or key != key.strip_edges():
+        if _is_blank(key) or key != key.strip_edges():
             return _failure("CSV record %d needs a nonempty key without outer whitespace." % record)
         if seen.has(key):
             return _failure("CSV record %d repeats a key." % record)
