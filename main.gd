@@ -15,6 +15,7 @@ var formatted_label: Label
 var values_error: Label
 var locale_buttons: Array[Button] = []
 var using_synthetic := false
+var named_token := RegEx.create_from_string(r"\{([^{}]*)\}")
 
 
 func _ready() -> void:
@@ -148,5 +149,17 @@ func _refresh_text() -> void:
         formatted_label.text = ""
         return
     values_error.text = ""
-    # Look up the locale's template first, then insert caller-supplied values.
-    formatted_label.text = translated.format(parser.data)
+    formatted_label.text = _fill_template(translated, parser.data)
+
+
+func _fill_template(template: String, values: Dictionary) -> String:
+    # Only scan the original template. A player name can itself contain "{count}".
+    var parts := PackedStringArray()
+    var offset := 0
+    for token in named_token.search_all(template):
+        var field := token.get_string(1)
+        parts.append(template.substr(offset, token.get_start() - offset))
+        parts.append(str(values[field]) if values.has(field) else token.get_string())
+        offset = token.get_end()
+    parts.append(template.substr(offset))
+    return "".join(parts)

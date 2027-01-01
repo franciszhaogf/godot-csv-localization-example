@@ -108,9 +108,9 @@ The source project intentionally starts without those assets.
 4. The initial JSON values are `{"count": "7", "route": "A"}` for the synthetic
    examples. For a caller-supplied template containing `{slot}`, change them
    to `{"slot": "2"}`.
-   The **Formatted result** applies `translated.format(values)` after the
-   lookup. Choose a matching key from your file and compare both languages;
-   the supplied number should remain the same.
+   The **Formatted result** fills placeholders once, after the language lookup.
+   For example, with `{"route": "A{count}", "count": "7"}`, the route stays
+   `A{count}` in both languages. Placeholder names cannot contain braces.
    Supply preformatted strings when the display format matters: Godot's JSON
    parser represents JSON numbers as floating point, so a numeric `2` may
    display differently from the string `"2"`.
